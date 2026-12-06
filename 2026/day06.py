@@ -93,8 +93,7 @@ def align_coordinates(coordinates, mapping):
   actual_x13, actual_y13 = distance(mapping[1], mapping[3])
   actual_x23, actual_y23 = distance(mapping[2], mapping[3])
   
-  # I don't actually understand why both signs need to be reversed
-  # in the x = y case
+  # I don't yet understand why both signs need to be reversed in x = +/-y cases
   if x12 == actual_x12 and x13 == actual_x13 and x23 == actual_x23:
     # print('x = x')
     if y12 == actual_y12 and y13 == actual_y13 and y23 == actual_y23:
