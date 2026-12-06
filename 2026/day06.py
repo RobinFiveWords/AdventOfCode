@@ -93,39 +93,38 @@ def align_coordinates(coordinates, mapping):
   actual_x13, actual_y13 = distance(mapping[1], mapping[3])
   actual_x23, actual_y23 = distance(mapping[2], mapping[3])
   
-  # I don't yet understand why both signs need to be reversed in x = +/-y cases
   if x12 == actual_x12 and x13 == actual_x13 and x23 == actual_x23:
-    # print('x = x')
+    # print('x = x;', end=' ')
     if y12 == actual_y12 and y13 == actual_y13 and y23 == actual_y23:
-      # print('y = y')
+      # print('y = y; no flip or rotation')
       pass
     elif y12 == -actual_y12 and y13 == -actual_y13 and y23 == -actual_y23:
-      # print('y = -y')
+      # print('y = -y; flip across x-axis')
       coordinates = {c: (x, -y) for c, (x, y) in coordinates.items()}
   elif x12 == -actual_x12 and x13 == -actual_x13 and x23 == -actual_x23:
-    # print('x = -x')
+    # print('x = -x;', end=' ')
     if y12 == actual_y12 and y13 == actual_y13 and y23 == actual_y23:
-      # print('y = y')
+      # print('y = y; flip across y-axis')
       coordinates = {c: (-x, y) for c, (x, y) in coordinates.items()}
     elif y12 == -actual_y12 and y13 == -actual_y13 and y23 == -actual_y23:
-      # print('y = -y')
+      # print('y = -y; rotate 180 degrees')
       coordinates = {c: (-x, -y) for c, (x, y) in coordinates.items()}
   elif x12 == actual_y12 and x13 == actual_y13 and x23 == actual_y23:
-    # print('x = y')
+    # print('x = y;', end=' ')
     if y12 == actual_x12 and y13 == actual_x13 and y23 == actual_x23:
-      # print('y = x')
-      coordinates = {c: (-y, -x) for c, (x, y) in coordinates.items()}
+      # print('y = x; flip across main diagonal y = x')
+      coordinates = {c: (y, x) for c, (x, y) in coordinates.items()}
     elif y12 == -actual_x12 and y13 == -actual_x13 and y23 == -actual_x23:
-      # print('y = -x')
+      # print('y = -x; rotate 90 degrees clockwise')
       coordinates = {c: (-y, x) for c, (x, y) in coordinates.items()}
   elif x12 == -actual_y12 and x13 == -actual_y13 and x23 == -actual_y23:
-    # print('x = -y')
+    # print('x = -y;', end=' ')
     if y12 == actual_x12 and y13 == actual_x13 and y23 == actual_x23:
-      # print('y = x')
+      # print('y = x; rotate 90 degrees counterclockwise')
       coordinates = {c: (y, -x) for c, (x, y) in coordinates.items()}
     elif y12 == -actual_x12 and y13 == -actual_x13 and y23 == -actual_x23:
-      # print('y = -x')
-      coordinates = {c: (y, x) for c, (x, y) in coordinates.items()}
+      # print('y = -x; flip across anti-diagonal y = -x')
+      coordinates = {c: (-y, -x) for c, (x, y) in coordinates.items()}
   
   offset1 = distance(coordinates[1], mapping[1])
   offset2 = distance(coordinates[2], mapping[2])
