@@ -38,7 +38,7 @@ class Password:
     high_end = BIG + self.start + self.length
     if self.triangular is None:
       inc = np.arange(int((2.001 * high_end) ** 0.5))
-      self.triangular = inc * (inc + 1) // 2
+      type(self).triangular = inc * (inc + 1) // 2
     cutoffs = self.triangular + len(self.seed)
     actual = list(range(high_end - self.length - 1, high_end - 1))
     out = []
