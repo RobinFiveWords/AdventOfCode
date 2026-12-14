@@ -25,8 +25,6 @@ class Region:
     self.reachable = self.paths | self.robots | self.shelters
     self.adj = self.get_adj()
     self.adj2 = self.get_adj2()
-    self.robotsL = sorted(self.robots)
-    self.sheltersL = self.find_shelters()
     self.min_distances = self.get_min_distances()
 
   def get_adj(self):
@@ -49,33 +47,8 @@ class Region:
       adj2[neighbors[1]].append(neighbors[0])
     return adj2
 
-  def find_shelters(self):
-    can_reach = {}
-    shelters = []
-    for robot in self.robotsL:
-      current = [robot]
-      visited = set(current)
-      pending = set()
-      while current:
-        for point in current:
-          for direction in DIRECTIONS:
-            neighbor = point + direction
-            if neighbor in visited:
-              continue
-            if neighbor in self.reachable:
-              visited.add(neighbor)
-              pending.add(neighbor)
-        current = list(pending)
-        pending.clear()
-      can_reach[robot] = visited
-      shelter = single(point for point in can_reach[robot]
-                       if point in self.shelters)
-      shelters.append(shelter)
-    assert len(set().union(*can_reach.values())) == sum(len(s) for s in can_reach.values())
-    return shelters
-
   def get_fewest(self, index):
-    robot = self.robotsL[index]
+    robot = sorted(self.robots)[index]
     current = [robot]
     visited = set(current)
     pending = set()
@@ -98,7 +71,7 @@ class Region:
 
   def get_min_distances(self):
     min_distances = {}
-    for shelter in self.sheltersL:
+    for shelter in self.shelters:
       current = [shelter]
       visited = {shelter: 0}
       pending = set()
@@ -118,10 +91,8 @@ class Region:
 
   def broadcast_fewest(self):
     pq = []
-    start_heuristic = sum(robot.manhattan_distance(shelter)
-                          for robot, shelter in
-                          zip(self.robotsL, self.sheltersL))
-    start_positions = tuple(self.robotsL)
+    start_heuristic = max(self.min_distances[robot] for robot in self.robots)
+    start_positions = tuple(self.robots)
     start_instructions = 0
     start_state = (start_positions, start_instructions)
     heappush(pq, (start_heuristic, start_state))
