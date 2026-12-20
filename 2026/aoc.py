@@ -40,3 +40,19 @@ def single(vals):
   assert len(unique) == 1, f'expecting exactly one value but received {vals}'
   return unique.pop()
 
+
+def combine_ranges(ranges):
+  ranges = sorted(ranges, key=lambda r: (r[0], -r[1]))
+  output = []
+  current_lo, current_hi = ranges[0]
+  for next_lo, next_hi in ranges[1:]:
+    if next_hi <= current_hi:
+      continue
+    if (next_lo - 1) <= current_hi:
+      current_hi = next_hi
+      continue
+    else:
+      output.append((current_lo, current_hi))
+      current_lo, current_hi = next_lo, next_hi
+  output.append((current_lo, current_hi))
+  return output
