@@ -25,7 +25,6 @@ class Logistics:
           raise ValueError(f"Unexpected comparison operator '{tokens[7]}'")
       self.instructions.append(args)
     self.acc = None
-    self.targets = None
 
   def run(self, initial):
     self.acc = initial
@@ -64,10 +63,8 @@ The subrange of the AFTER range that does not satisfy the condition
 is appended to the output.
 
 If add:
-After = Before + Value
 Before = After - Value
 If sub:
-After = Value - Before
 Before = Value - After
 """
 
